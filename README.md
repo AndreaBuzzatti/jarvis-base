@@ -4,13 +4,17 @@ Un assistente personale **in italiano**, ispirato al maggiordomo digitale dei fi
 ("Svegliati Jarvis"), gli scrivi da una pagina web con il nucleo animato, lo usi dallo smartphone o da Telegram,
 e ti tiene d'occhio la posta. Funziona con **servizi gratuiti** e la voce gira **sul tuo computer**.
 
-Questa è la versione **Base**: la prima interfaccia, quella "solo Jarvis", e le funzioni essenziali.
+Questa è la versione **Base**: la prima interfaccia e le funzioni essenziali.
 
 > 🇬🇧 *Italian-language personal assistant (voice wake word, web HUD, Telegram, Gmail digest) built on free services:
 > Groq/Gemini for the brain, local Kokoro TTS and Vosk wake word. See "Installazione" below — commands are the same in
 > any language.*
 
-<p align="center"><img src="immagini/mac.jpg" alt="La pagina J.A.R.V.I.S. nel browser del Mac" width="900"></p>
+<p align="center"><img src="immagini/hud-mac.jpg" alt="L'HUD di J.A.R.V.I.S. sulla scrivania del Mac" width="900"></p>
+
+> 💙 **Ti piace Jarvis?** Lo sviluppo va avanti sul mio canale: supportami iscrivendoti e guarda i video per idee e
+> ispirazione per il tuo Jarvis → [YouTube](https://www.youtube.com/@andreabuzzatti) ·
+> [Instagram](https://www.instagram.com/andreabuzzatti) · [TikTok](https://www.tiktok.com/@andreabuzzatti)
 
 ---
 
@@ -32,20 +36,6 @@ Questa è la versione **Base**: la prima interfaccia, quella "solo Jarvis", e le
 
 *Immagini di esempio con dati di prova (utente "Mario", meteo di Milano).*
 
-### Mac, nel browser
-La pagina completa: nucleo animato al centro, ora, meteo, batteria e servizi a sinistra, suggerimenti a destra,
-la chat in basso. Le linee sottili sullo sfondo sono la rete dei tuoi appunti.
-
-<img src="immagini/mac.jpg" alt="Jarvis nel browser del Mac" width="900">
-
-### Tablet
-<img src="immagini/tablet.jpg" alt="Jarvis su tablet" width="800">
-
-### Smartphone
-Il nucleo in alto e la chat in basso, da aggiungere alla schermata Home come un'app.
-
-<img src="immagini/smartphone.jpg" alt="Jarvis su smartphone" width="300">
-
 ### HUD esclusivo per Mac
 Direttamente sulla scrivania, sopra le altre app: il pannello blu a sinistra, il **globo** al centro, le **finestre a
 vetro** a destra (posta importante, rete degli appunti, conversazione) e la **nota** con il testo appena inviato su
@@ -56,6 +46,32 @@ Telegram, pronta da copiare.
 Il **globo** cambia colore con quello che fa Jarvis: blu a riposo, oro mentre ascolta, arancio e più grande mentre parla.
 
 <img src="immagini/globo.jpg" alt="Il globo di Jarvis a riposo, in ascolto e mentre parla" width="900">
+
+### Versione web: Mac, nel browser
+La pagina completa: nucleo animato al centro, ora, meteo, batteria e servizi a sinistra, suggerimenti a destra,
+la chat in basso. Le linee sottili sullo sfondo sono la rete dei tuoi appunti.
+
+<img src="immagini/mac.jpg" alt="Jarvis nel browser del Mac" width="900">
+
+### Versione web: tablet
+<img src="immagini/tablet.jpg" alt="Jarvis su tablet" width="800">
+
+### Versione web: smartphone
+Il nucleo in alto e la chat in basso, da aggiungere alla schermata Home come un'app.
+
+<img src="immagini/smartphone.jpg" alt="Jarvis su smartphone" width="300">
+
+---
+
+## Supporta il progetto 💙
+
+Jarvis è nato e cresce sul mio canale: lo sviluppo sta andando avanti, con tante funzioni nuove oltre a questa
+versione Base. Se il progetto ti è utile, **supportami iscrivendoti al canale YouTube** e vai a guardare i miei video:
+ci trovi molti altri contenuti che possono darti spunti e ispirazione per modificare e far crescere il tuo Jarvis.
+
+- ▶️ **YouTube**: [youtube.com/@andreabuzzatti](https://www.youtube.com/@andreabuzzatti)
+- 📸 **Instagram**: [instagram.com/andreabuzzatti](https://www.instagram.com/andreabuzzatti)
+- 🎵 **TikTok**: [tiktok.com/@andreabuzzatti](https://www.tiktok.com/@andreabuzzatti)
 
 ---
 
