@@ -179,6 +179,29 @@ def leggi_posta(massimo=10, giorni=3):
     return "\n".join(righe) if righe else f"Nessuna email negli ultimi {giorni} giorni."
 
 
+# --------------------------------------------------------------------------------------------- meteo ---
+PAROLE_METEO = ("meteo", "che tempo", "tempo fa", "tempo farà", "piove", "pioverà", "pioggia", "neve", "nevica",
+                "temperatura fuori", "quanti gradi fuori", "ombrello", "previsioni")
+
+
+def meteo_per_cervello():
+    """Le previsioni di oggi e dei prossimi giorni (Open-Meteo, gratuito) per LAT e LON del .env."""
+    if not (env.get("LAT") and env.get("LON")):
+        return "\n\nNon conosci la posizione dell'utente (mancano LAT e LON nel file .env): dillo se chiede il meteo."
+    url = (f"https://api.open-meteo.com/v1/forecast?latitude={float(env['LAT'])}&longitude={float(env['LON'])}"
+           "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,"
+           "precipitation_probability_max&forecast_days=4&timezone=auto")
+    d = json.load(urllib.request.urlopen(url, timeout=8))
+    c, g = d["current"], d["daily"]
+    righe = [f"Adesso: {round(c['temperature_2m'])} gradi, {METEO_PAROLE.get(c['weather_code'], 'variabile')}."]
+    for i, giorno in enumerate(g["time"]):
+        nome = ["Oggi", "Domani", "Dopodomani"][i] if i < 3 else giorno
+        righe.append(f"{nome} ({giorno}): {METEO_PAROLE.get(g['weather_code'][i], 'variabile')}, minima "
+                     f"{round(g['temperature_2m_min'][i])}, massima {round(g['temperature_2m_max'][i])}, "
+                     f"pioggia {g['precipitation_probability_max'][i]}%.")
+    return "\n\nPrevisioni del tempo per la zona dell'utente (usale per rispondere):\n" + "\n".join(righe)
+
+
 # ------------------------------------------------------------------------------------ ricerca sul web ---
 def cerca_web(domanda):
     if not env.get("TAVILY_API_KEY"):
@@ -298,6 +321,11 @@ def chiedi(messaggio):
     riservato = posta or note
     ricerca = not riservato and any(p in basso for p in PAROLE_RICERCA)
     extra = ""
+    if any(p in basso for p in PAROLE_METEO):
+        try:
+            extra += meteo_per_cervello()
+        except Exception as e:
+            print("Meteo non disponibile:", str(e)[:100], flush=True)
     if posta:
         try:
             extra += "\n\nEmail recenti nella casella dell'utente (mittente, oggetto, anteprima):\n" + leggi_posta()
@@ -311,9 +339,9 @@ def chiedi(messaggio):
     if riservato:
         testo = prova_gemini(extra) or prova_groq(extra)       # posta e appunti: niente cronologia riservata a Groq
     elif ricerca:
-        testo = prova_ricerca(messaggio) or prova_groq() or prova_gemini()
+        testo = prova_ricerca(messaggio) or prova_groq(extra) or prova_gemini(extra)
     else:
-        testo = prova_groq() or prova_gemini()
+        testo = prova_groq(extra) or prova_gemini(extra)
     if testo is None:
         storia.pop()
         return "In questo momento non riesco a raggiungere il mio cervello. Riprovi tra poco."

@@ -10,6 +10,8 @@ Questa è la versione **Base**: la prima interfaccia, quella "solo Jarvis", e le
 > Groq/Gemini for the brain, local Kokoro TTS and Vosk wake word. See "Installazione" below — commands are the same in
 > any language.*
 
+<p align="center"><img src="immagini/mac.jpg" alt="La pagina J.A.R.V.I.S. nel browser del Mac" width="900"></p>
+
 ---
 
 ## Cosa sa fare
@@ -23,6 +25,37 @@ Questa è la versione **Base**: la prima interfaccia, quella "solo Jarvis", e le
 | ✉️ **Posta** | *"Ci sono email importanti?"* riassume la casella Gmail. Ogni mezz'ora Jarvis ti avvisa su Telegram solo delle email che contano (proposte, scadenze, persone che aspettano una risposta). Sola lettura: non tocca mai le tue email. |
 | 📱 **Telegram** | Scrivi o manda un vocale a Jarvis da ovunque: ai vocali risponde con un vocale. *"Mandamelo su Telegram"* ti invia l'ultima risposta da copiare. |
 | 💠 **HUD per Mac** | Sulla scrivania del Mac: pannello blu trasparente (ora, meteo, batteria, servizi, posta), un globo indipendente che cambia colore quando Jarvis ascolta, pensa o parla, finestre a vetro (posta importante, rete degli appunti, conversazione) che si dissolvono quando lavori in un'altra app, e la finestra delle note da copiare. |
+
+---
+
+## Come appare
+
+*Immagini di esempio con dati di prova (utente "Mario", meteo di Milano).*
+
+### Mac, nel browser
+La pagina completa: nucleo animato al centro, ora, meteo, batteria e servizi a sinistra, suggerimenti a destra,
+la chat in basso. Le linee sottili sullo sfondo sono la rete dei tuoi appunti.
+
+<img src="immagini/mac.jpg" alt="Jarvis nel browser del Mac" width="900">
+
+### Tablet
+<img src="immagini/tablet.jpg" alt="Jarvis su tablet" width="800">
+
+### Smartphone
+Il nucleo in alto e la chat in basso, da aggiungere alla schermata Home come un'app.
+
+<img src="immagini/smartphone.jpg" alt="Jarvis su smartphone" width="300">
+
+### HUD esclusivo per Mac
+Direttamente sulla scrivania, sopra le altre app: il pannello blu a sinistra, il **globo** al centro, le **finestre a
+vetro** a destra (posta importante, rete degli appunti, conversazione) e la **nota** con il testo appena inviato su
+Telegram, pronta da copiare.
+
+<img src="immagini/hud-mac.jpg" alt="HUD di Jarvis sul Mac con globo e finestre di vetro" width="900">
+
+Il **globo** cambia colore con quello che fa Jarvis: blu a riposo, oro mentre ascolta, arancio e più grande mentre parla.
+
+<img src="immagini/globo.jpg" alt="Il globo di Jarvis a riposo, in ascolto e mentre parla" width="900">
 
 ---
 
