@@ -85,7 +85,7 @@ ci trovi molti altri contenuti che possono darti spunti e ispirazione per modifi
 ## Installazione
 
 ```bash
-git clone https://github.com/<tuo-utente>/jarvis-base.git
+git clone https://github.com/AndreaBuzzatti/jarvis-base.git
 cd jarvis-base
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
