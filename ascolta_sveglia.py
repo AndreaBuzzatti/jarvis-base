@@ -265,7 +265,14 @@ def main():
     frase, t_frase, t_dubbio = "", 0.0, 0.0         # ultima cosa sentita dal primo orecchio, per confermare il secondo
     comandi = AscoltaComandi()
     comandi.start()
-    with sd.RawInputStream(samplerate=16000, blocksize=4000, dtype="int16", channels=1, callback=ricevi):
+    try:
+        flusso = sd.RawInputStream(samplerate=16000, blocksize=4000, dtype="int16", channels=1, callback=ricevi)
+    except Exception as e:                          # nessun microfono collegato (o non permesso)
+        log("Nessun microfono disponibile:", str(e)[:120])
+        log("Collega un microfono (e su Windows controlla Impostazioni > Privacy e sicurezza > Microfono), "
+            "poi riavvia Jarvis. Il resto di Jarvis funziona lo stesso: pagina web e Telegram.")
+        sys.exit(2)
+    with flusso:
         log("In ascolto di \"Sveglia Jarvis\"" + (" (modalità prova)" if PROVA else ""))
         while True:
             try:

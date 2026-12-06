@@ -18,6 +18,7 @@ from pathlib import Path
 
 CARTELLA = Path(__file__).resolve().parent
 os.chdir(CARTELLA)
+sys.stdout.reconfigure(line_buffering=True)   # i messaggi compaiono subito nella finestra
 AMBIENTE = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")   # su Windows le lettere accentate restano giuste
 HUD = "--hud" in sys.argv
 SENZA_BROWSER = "--senza-browser" in sys.argv

@@ -10,6 +10,8 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"          # registri leggibili con le lettere accentate
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
