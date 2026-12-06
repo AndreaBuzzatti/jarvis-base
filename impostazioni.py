@@ -12,7 +12,7 @@ def _leggi_env():
     valori = {}
     if not FILE_ENV.exists():
         raise SystemExit("Manca il file .env: copia .env.example in .env e inserisci le tue chiavi (vedi README).")
-    for riga in FILE_ENV.read_text(encoding="utf-8").splitlines():
+    for riga in FILE_ENV.read_text(encoding="utf-8-sig").splitlines():
         riga = riga.strip()
         if "=" in riga and not riga.startswith("#"):
             chiave, valore = riga.split("=", 1)

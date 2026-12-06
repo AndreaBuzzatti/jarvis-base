@@ -6,30 +6,16 @@ e che modo hai scelto col tasto FINESTRE (AUTO, SEMPRE, NASCOSTE).
   AUTO      le finestre ci sono quando la scrivania è libera (Finder) o quando clicchi su una di loro,
             oppure quando Jarvis ascolta o parla; si dissolvono quando lavori in un'altra app (Safari, Chrome...).
   SEMPRE    sempre visibili.      NASCOSTE   sempre nascoste.
-Se macOS non permette di vedere l'app in primo piano, le finestre restano sempre visibili (come prima).
+Se il sistema (macOS o Windows) non permette di vedere l'app in primo piano, le finestre restano sempre visibili.
 """
 import json
 import threading
 import time
 import urllib.request
 
-try:
-    from AppKit import NSWorkspace
-except Exception:                       # senza pyobjc: nessun controllo, finestre sempre visibili
-    NSWorkspace = None
-
 from jarvis_config import SERVER
-APP_SCRIVANIA = {"Finder", "Python", "python", "Python3", "Jarvis"}
+from piattaforma import APP_SCRIVANIA, app_in_primo_piano   # Finder sul Mac, la scrivania (explorer) su Windows
 SECONDI_DOPO_JARVIS = 8                 # dopo che Jarvis ha parlato, le finestre restano visibili ancora un po'
-
-
-def app_in_primo_piano():
-    if NSWorkspace is None:
-        return None
-    try:
-        return str(NSWorkspace.sharedWorkspace().frontmostApplication().localizedName())
-    except Exception:
-        return None
 
 
 class Visibilita(threading.Thread):

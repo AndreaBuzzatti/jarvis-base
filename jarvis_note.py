@@ -13,6 +13,7 @@ import threading
 import time
 import urllib.request
 
+import piattaforma
 from PyQt6.QtCore import QRectF, Qt, QTimer
 from PyQt6.QtGui import QColor, QFont, QPainter, QPen
 from PyQt6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPushButton,
@@ -165,6 +166,7 @@ class FinestraNota(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    piattaforma.prepara_caratteri()       # Menlo del Mac → Consolas su Windows
     app.setQuitOnLastWindowClosed(False)   # resta in vita anche quando la finestra è nascosta
     finestra = FinestraNota()
     print("Finestra note in attesa di Jarvis. Ctrl+C per uscire.")

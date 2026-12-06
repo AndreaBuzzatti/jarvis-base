@@ -15,7 +15,7 @@ def indirizzo_server():
     if not valore:
         f = Path(__file__).resolve().parent / "server_jarvis.txt"
         try:
-            valore = f.read_text().strip().splitlines()[0].strip()
+            valore = f.read_text(encoding="utf-8-sig").strip().splitlines()[0].strip()
         except Exception:
             valore = ""
     valore = (valore or "http://localhost:8765").rstrip("/")

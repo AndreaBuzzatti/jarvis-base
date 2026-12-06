@@ -21,6 +21,7 @@ import threading
 import time
 import urllib.request
 
+import piattaforma
 from PyQt6.QtCore import Qt, QTimer, QPointF, QRectF
 from PyQt6.QtGui import (QBrush, QColor, QFont, QPainter, QPainterPath, QPen,
                          QPolygonF, QRadialGradient)
@@ -425,6 +426,7 @@ class Pulsantiera(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    piattaforma.prepara_caratteri()       # Menlo del Mac → Consolas su Windows
     app.setQuitOnLastWindowClosed(False)   # resta in vita anche quando la finestra è nascosta
     finestra = FinestraJarvis()
     tasti = None

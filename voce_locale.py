@@ -80,5 +80,8 @@ if __name__ == "__main__":
         w.writeframes(pcm)
     if sys.platform == "darwin":
         subprocess.run(["afplay", "prova_voci/voce_locale.wav"])
+    elif sys.platform == "win32":
+        import winsound
+        winsound.PlaySound("prova_voci/voce_locale.wav", winsound.SND_FILENAME)
     else:
         subprocess.run(["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "prova_voci/voce_locale.wav"])

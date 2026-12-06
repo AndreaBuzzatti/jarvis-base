@@ -22,6 +22,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import piattaforma
 from PyQt6.QtCore import QPoint, QPointF, QRectF, Qt, QTimer
 from PyQt6.QtGui import QColor, QFont, QPainter, QPen
 from PyQt6.QtWidgets import QApplication, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
@@ -394,6 +395,7 @@ def riordina(aperte, area):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    piattaforma.prepara_caratteri()       # Menlo del Mac → Consolas su Windows
     app.setQuitOnLastWindowClosed(False)        # resta in vita anche quando una finestra è nascosta
     dati = Dati()
     dati.avvia()

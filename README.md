@@ -3,11 +3,12 @@
 Un assistente personale **in italiano**, ispirato al maggiordomo digitale dei film: lo chiami con la voce
 ("Svegliati Jarvis"), gli scrivi da una pagina web con il nucleo animato, lo usi dallo smartphone o da Telegram,
 e ti tiene d'occhio la posta. Funziona con **servizi gratuiti** e la voce gira **sul tuo computer**.
+Gira su **Mac, Windows e Linux**.
 
 Questa è la versione **Base**: la prima interfaccia e le funzioni essenziali.
 
 > 🇬🇧 *Italian-language personal assistant (voice wake word, web HUD, Telegram, Gmail digest) built on free services:
-> Groq/Gemini for the brain, local Kokoro TTS and Vosk wake word. See "Installazione" below — commands are the same in
+> Groq/Gemini for the brain, local Kokoro TTS and Vosk wake word. Runs on macOS, Windows and Linux. See "Installazione" below — commands are the same in
 > any language.*
 
 <p align="center"><img src="immagini/hud-mac.jpg" alt="L'HUD di J.A.R.V.I.S. sulla scrivania del Mac" width="900"></p>
@@ -28,7 +29,7 @@ Questa è la versione **Base**: la prima interfaccia e le funzioni essenziali.
 | 📝 **Appunti** | *"Appunta: …"* salva una nota; *"Cosa ho scritto su …?"* la ritrova per significato, non solo per parole. |
 | ✉️ **Posta** | *"Ci sono email importanti?"* riassume la casella Gmail. Ogni mezz'ora Jarvis ti avvisa su Telegram solo delle email che contano (proposte, scadenze, persone che aspettano una risposta). Sola lettura: non tocca mai le tue email. |
 | 📱 **Telegram** | Scrivi o manda un vocale a Jarvis da ovunque: ai vocali risponde con un vocale. *"Mandamelo su Telegram"* ti invia l'ultima risposta da copiare. |
-| 💠 **HUD per Mac** | Sulla scrivania del Mac: pannello blu trasparente (ora, meteo, batteria, servizi, posta), un globo indipendente che cambia colore quando Jarvis ascolta, pensa o parla, finestre a vetro (posta importante, rete degli appunti, conversazione) che si dissolvono quando lavori in un'altra app, e la finestra delle note da copiare. |
+| 💠 **HUD sulla scrivania** | Sulla scrivania del Mac (e, in prova, di Windows): pannello blu trasparente (ora, meteo, batteria, servizi, posta), un globo indipendente che cambia colore quando Jarvis ascolta, pensa o parla, finestre a vetro (posta importante, rete degli appunti, conversazione) che si dissolvono quando lavori in un'altra app, e la finestra delle note da copiare. |
 
 ---
 
@@ -75,14 +76,43 @@ ci trovi molti altri contenuti che possono darti spunti e ispirazione per modifi
 
 ---
 
-## Cosa serve
+## 🪟 Installazione su Windows
+
+Per Windows 10 e 11 non serve il Terminale: si fa tutto con due doppi clic.
+
+1. Scarica Jarvis: in alto in questa pagina premi il pulsante verde **Code** → **Download ZIP**.
+2. Apri lo ZIP ed **estrai la cartella** dove vuoi, per esempio in Documenti (tasto destro → *Estrai tutto*).
+   Non lanciarlo da dentro lo ZIP.
+3. Nella cartella fai **doppio clic su `installa.bat`**. Installa Python se manca, i pacchetti di Jarvis, la voce e
+   l'orecchio (circa 400 MB, qualche minuto), poi apre il file `.env` nel Blocco note: incolla almeno una chiave del
+   cervello (`GROQ_API_KEY` o `GEMINI_API_KEY`, gratuite, [vedi sotto](#le-chiavi-tutte-gratuite)), salva e chiudi.
+4. **Doppio clic su `avvia.bat`**: Jarvis si accende e si apre il browser. Per spegnerlo chiudi la finestra nera.
+5. Facoltativo: con Jarvis acceso, **doppio clic su `avvia_hud.bat`** per il globo e le finestre sulla scrivania.
+
+Da sapere:
+- Se Windows mostra *"Windows ha protetto il PC"*, premi **Ulteriori informazioni** → **Esegui comunque**: succede con
+  tutti i file `.bat` scaricati da internet.
+- La prima volta Windows chiede il permesso per il **microfono**: se Jarvis non ti sente, controlla
+  *Impostazioni → Privacy e sicurezza → Microfono → Consenti alle app desktop di accedere al microfono*.
+- `installa.bat` prova a installare anche **ffmpeg** (serve per i vocali di risposta su Telegram): se non ci riesce,
+  Jarvis funziona lo stesso.
+- Sui portatili Windows con processore **ARM** (Snapdragon) l'ascolto di "Svegliati Jarvis" non è disponibile:
+  il resto funziona.
+- La versione Windows è **nuova**: se qualcosa non va, apri una segnalazione nella scheda *Issues* di questa pagina,
+  allegando le ultime righe di `server.log` o `ascolto.log` (senza le tue chiavi).
+
+Per cambiare le impostazioni più avanti apri `.env` con il Blocco note e riavvia Jarvis.
+
+---
+
+## Cosa serve (Mac e Linux)
 
 - Un computer **Mac o Linux** sempre acceso (anche un mini PC o un Raspberry Pi 5) con **Python 3.10–3.13**.
 - Un **microfono** e un **altoparlante** se vuoi la voce (un vivavoce USB va benissimo).
 - `ffmpeg` per i vocali di Telegram (`brew install ffmpeg` sul Mac, `sudo apt install ffmpeg` su Linux).
 - Su Linux, per il microfono: `sudo apt install libportaudio2`.
 
-## Installazione
+## Installazione su Mac e Linux
 
 ```bash
 git clone https://github.com/AndreaBuzzatti/jarvis-base.git
@@ -125,7 +155,7 @@ Jarvis risponde **solo** a quella chat.
 3. Mettila in `GMAIL_PASSWORD_APP` e il tuo indirizzo in `GMAIL_INDIRIZZO`. In `EMAIL_ESCLUDI` puoi elencare i mittenti
    da ignorare (banche, negozi…).
 
-### L'HUD sul Mac (facoltativo)
+### L'HUD sul Mac (facoltativo; su Windows: `avvia_hud.bat`)
 
 ```bash
 .venv/bin/pip install -r requirements-hud.txt
@@ -186,8 +216,11 @@ I servizi si aspettano il progetto in `~/jarvis-base`: se è altrove, modifica l
 | `cervello.py` | gli appunti: ricerca per significato e rete disegnata nella pagina |
 | `voce_locale.py` | la voce Kokoro (miscela di due voci, una italiana) |
 | `web/index.html` | la pagina J.A.R.V.I.S. |
-| `jarvis_hud.py`, `jarvis_nucleo.py`, `jarvis_finestre.py`, `jarvis_note.py` | l'HUD per Mac: pannello, globo, finestre a vetro, note |
+| `jarvis_hud.py`, `jarvis_nucleo.py`, `jarvis_finestre.py`, `jarvis_note.py` | l'HUD per Mac e Windows: pannello, globo, finestre a vetro, note |
 | `impostazioni.py` | legge il file `.env` |
+| `piattaforma.py` | le differenze tra Mac, Windows e Linux (audio, voce di riserva, batteria, app in primo piano) |
+| `installa.bat`, `avvia.bat`, `avvia_hud.bat`, `avvia.py` | installazione e avvio su Windows (doppio clic) |
+| `scarica_modelli.py` | scarica la voce Kokoro e il modello Vosk (su ogni sistema) |
 
 ## Privacy
 

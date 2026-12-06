@@ -9,7 +9,7 @@ Uso:
   python ascolta_sveglia.py            # servizio normale (con il server già acceso)
   python ascolta_sveglia.py --prova    # stampa ciò che sente, senza rispondere
 """
-import difflib, io, json, os, queue, re, shutil, subprocess, sys, tempfile, threading, time, unicodedata, wave
+import difflib, io, json, os, queue, re, subprocess, sys, tempfile, threading, time, unicodedata, wave
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,7 +19,7 @@ MODELLO = CARTELLA / "modelli" / "vosk-it"
 from jarvis_config import SERVER
 from impostazioni import nome_utente, titolo
 NOME = nome_utente() or titolo()                  # come ti chiama Jarvis (NOME nel .env)
-VELOCITA = 1.15                                   # velocità della voce (afplay)
+VELOCITA = 1.15                                   # velocità della voce (afplay sul Mac, ffplay su Linux e Windows)
 PAROLA_SVEGLIA = ("svegli", "ascolt")             # sveglia, svegliati, sveglio / ascolta, ascoltami
 FRASI_SVEGLIA = ["svegliati jarvis", "sveglia jarvis"]   # il secondo orecchio conosce solo queste
 NON_JARVIS = {"che", "e", "dai", "su", "forza", "amore", "tesoro", "presto"}   # "svegliati che è tardi" non è per me
@@ -116,7 +116,8 @@ def scarica_voce(testo):
         return None
 
 
-MAC = sys.platform == "darwin"
+import piattaforma
+from piattaforma import MAC, WINDOWS
 
 
 RITARDO_ALTOPARLANTE = 0.7          # secondi di silenzio prima della voce se l'altoparlante USB era fermo (Linux)
@@ -137,23 +138,21 @@ def ferma_voce():
 
 
 def suona(percorso):
-    """Riproduce un file audio: afplay sul Mac, ffplay (o aplay) su Linux."""
+    """Riproduce un file audio: afplay sul Mac, ffplay (o aplay) su Linux, ffplay o Python stesso su Windows."""
     if INTERROMPI.is_set():
         return
-    if MAC:
-        comando = ["/usr/bin/afplay", "-r", str(VELOCITA), percorso]
-    elif shutil.which("ffplay"):
-        filtro = "atempo=%s" % VELOCITA
-        if time.time() - _ultima_voce[0] > 4:        # l'Anker si addormenta da fermo e perde l'inizio: lo sveglio con un attimo di silenzio
-            filtro = "adelay=%d:all=1,%s" % (int(RITARDO_ALTOPARLANTE * 1000), filtro)
-        comando = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-af", filtro, percorso]
-    elif shutil.which("aplay"):
-        comando = ["aplay", "-q", percorso]
-    else:
+    # alcuni altoparlanti USB si addormentano da fermi e perdono l'inizio: li sveglio con un attimo di silenzio (Linux)
+    ritardo = RITARDO_ALTOPARLANTE if not MAC and not WINDOWS and time.time() - _ultima_voce[0] > 4 else 0
+    try:
+        proc = piattaforma.suona(percorso, VELOCITA, ritardo)
+    except Exception as e:
+        log("Non riesco a riprodurre l'audio:", str(e)[:150])
+        return
+    if proc is None:
         log("Nessun programma per riprodurre l'audio (installa ffmpeg)")
         return
-    _riproduzione["proc"] = subprocess.Popen(comando)
-    _riproduzione["proc"].wait()
+    _riproduzione["proc"] = proc
+    proc.wait()
     _ultima_voce[0] = time.time()
 
 
@@ -187,9 +186,7 @@ def parla(testo, pezzi=None):
             if wav:
                 riproduci(wav)
             else:                                   # server senza voce: uso quella di sistema
-                if MAC:
-                    subprocess.run(["/usr/bin/say", "-v", "Alice", p])
-                else:
+                if not piattaforma.voce_di_riserva(p):
                     log("Il server non ha la voce e questo computer non ne ha una di riserva")
 
 
@@ -273,13 +270,16 @@ def main():
         while True:
             try:
                 dati = coda.get(timeout=10)
-            except queue.Empty:                     # microfono staccato: esco e systemd mi riavvia sul microfono nuovo
+            except queue.Empty:                     # microfono staccato: esco e avvia.py (o systemd) mi riaccende
                 log("Il microfono non manda più audio (staccato?): riparto")
-                os._exit(1)                         # non chiudo il flusso: su un microfono sparito potrebbe bloccarsi
+                os._exit(1)                         # non chiudo il flusso: su un microfono sparito potrebbe bloccarsi (avvia.py mi riaccende)
             if not any(dati):                       # microfono muto (permesso negato): lo segnalo una volta
                 muto += 1
                 if muto == 40 and MAC:              # su Linux alcuni microfoni mandano zeri veri quando la stanza è zitta
                     log("Il microfono manda solo silenzio: controlla il permesso in Privacy e sicurezza > Microfono")
+                elif muto == 40 and WINDOWS:
+                    log("Il microfono manda solo silenzio: controlla Impostazioni > Privacy e sicurezza > Microfono "
+                        "(\"Consenti alle app desktop di accedere al microfono\")")
             else:
                 muto = 0
             if rec.AcceptWaveform(dati):

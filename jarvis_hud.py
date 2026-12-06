@@ -10,8 +10,6 @@ Il server di Jarvis deve essere acceso (localhost:8765).
 """
 import json
 import os
-import re
-import subprocess
 import sys
 import tempfile
 import threading
@@ -25,6 +23,7 @@ from PyQt6.QtWidgets import (QApplication, QGraphicsOpacityEffect, QHBoxLayout, 
                              QPushButton, QVBoxLayout, QWidget)
 
 from jarvis_visibilita import Visibilita
+import piattaforma
 
 from jarvis_config import SERVER
 from impostazioni import env, nome_utente, titolo
@@ -61,17 +60,8 @@ def prendi(url, timeout=4):
 
 
 def leggi_batteria():
-    """Batteria del Mac con pmset. None se il computer non ha batteria (es. mini PC)."""
-    try:
-        out = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=5).stdout
-    except Exception:
-        return None
-    m = re.search(r"(\d+)%;\s*([^;]+);?\s*(\d+:\d+)?", out)
-    if "InternalBattery" not in out or not m:
-        return None
-    stato = m.group(2).strip().lower()
-    return {"pct": int(m.group(1)), "carica": stato in ("charging", "finishing charge"),
-            "completa": stato == "charged", "rete": "AC Power" in out, "resto": m.group(3)}
+    """Batteria del portatile (Mac o Windows). None se il computer non ha batteria (es. mini PC o fisso)."""
+    return piattaforma.batteria()
 
 
 class Dati(threading.Thread):
@@ -127,7 +117,7 @@ def saluto_ora():
 
 
 def parla(testo):
-    """Fa dire una frase alla voce di Jarvis (Kokoro, dal server) con afplay di macOS."""
+    """Fa dire una frase alla voce di Jarvis (Kokoro, dal server): afplay sul Mac, ffplay o Python su Windows."""
     def lavoro():
         try:
             rich = urllib.request.Request(SERVER + "/tts", data=json.dumps({"text": testo}).encode(),
@@ -137,7 +127,9 @@ def parla(testo):
             percorso = os.path.join(tempfile.gettempdir(), "jarvis_avvio.wav")
             with open(percorso, "wb") as f:
                 f.write(wav)
-            subprocess.run(["afplay", "-r", "1.15", percorso])
+            proc = piattaforma.suona(percorso, 1.15)
+            if proc:
+                proc.wait()
         except Exception:
             pass
     threading.Thread(target=lavoro, daemon=True).start()
@@ -614,6 +606,7 @@ class Hud(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    piattaforma.prepara_caratteri()
     hud = Hud()
     hud.show()
     sys.exit(app.exec())

@@ -1,0 +1,29 @@
+# Prova automatica su un PC Windows di GitHub: installa Jarvis con installa.bat (come farebbe chi lo scarica)
+# e controlla voce, orecchio, server, pagina e HUD. Gira a ogni modifica e si può lanciare a mano (Actions → Run).
+name: Prova su Windows
+
+on:
+  push:
+    branches: [main, windows]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Impostazioni finte per la prova
+        shell: cmd
+        run: |
+          copy .env.example .env
+          echo GROQ_API_KEY=chiave-finta-per-la-prova>> .env
+
+      - name: installa.bat
+        shell: cmd
+        run: installa.bat
+
+      - name: Prove
+        shell: cmd
+        run: .venv\Scripts\python.exe .github\prova_windows.py
