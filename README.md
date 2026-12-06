@@ -3,13 +3,18 @@
 Un assistente personale **in italiano**, ispirato al maggiordomo digitale dei film: lo chiami con la voce
 ("Svegliati Jarvis"), gli scrivi da una pagina web con il nucleo animato, lo usi dallo smartphone o da Telegram,
 e ti tiene d'occhio la posta. Funziona con **servizi gratuiti** e la voce gira **sul tuo computer**.
-Gira su **Mac, Windows e Linux**.
 
-Questa è la versione **Base**: la prima interfaccia e le funzioni essenziali.
+> 📌 **Prima di tutto: non è un'app per il telefono.**
+> Jarvis si installa su un **computer**: un Mac, un PC Windows o un mini PC (anche Linux). Una volta acceso sul
+> computer, lo usi **anche dallo smartphone**, dal browser o da Telegram. Scaricare questi file sul telefono non serve:
+> lì non funzionano.
+
+> 🧩 **Questa è la versione Base**: un punto di partenza, con la prima interfaccia e le funzioni essenziali.
+> Una versione più completa è nei miei pensieri, ma non c'è ancora nessuna data.
 
 > 🇬🇧 *Italian-language personal assistant (voice wake word, web HUD, Telegram, Gmail digest) built on free services:
-> Groq/Gemini for the brain, local Kokoro TTS and Vosk wake word. Runs on macOS, Windows and Linux. See "Installazione" below — commands are the same in
-> any language.*
+> Groq/Gemini for the brain, local Kokoro TTS and Vosk wake word. Runs on macOS, Windows and Linux. See "Come avviarlo"
+> below: commands are the same in any language. Provided as is, without warranty or support.*
 
 <p align="center"><img src="immagini/hud-mac.jpg" alt="L'HUD di J.A.R.V.I.S. sulla scrivania del Mac" width="900"></p>
 
@@ -25,7 +30,7 @@ Questa è la versione **Base**: la prima interfaccia e le funzioni essenziali.
 |---|---|
 | 🎙️ **Voce** | Dì *"Svegliati Jarvis"* e parla. Ascolto della parola di risveglio offline (Vosk), voce naturale locale (Kokoro). Con *"Svegliati Jarvis, sono a casa"* ti dà il bentornato con il meteo. |
 | 🖥️ **Pagina web** | Il pannello J.A.R.V.I.S. con il nucleo di neuroni animato, ora, meteo, stato dei servizi e la rete dei tuoi appunti. Si apre nel browser, anche come "app" sulla schermata Home dello smartphone. |
-| 🧠 **Cervello gratuito** | Risposte veloci con Groq, Gemini di riserva. *"Jarvis ragiona"* attiva la modalità di ragionamento approfondito. Ricerca sul web facoltativa (Tavily). |
+| 🧠 **Cervello gratuito** | Risposte veloci con **Groq** ([vedi sotto](#il-cervello-groq-con-la-q)), Gemini di riserva. *"Jarvis ragiona"* attiva la modalità di ragionamento approfondito. Ricerca sul web facoltativa (Tavily). |
 | 📝 **Appunti** | *"Appunta: …"* salva una nota; *"Cosa ho scritto su …?"* la ritrova per significato, non solo per parole. |
 | ✉️ **Posta** | *"Ci sono email importanti?"* riassume la casella Gmail. Ogni mezz'ora Jarvis ti avvisa su Telegram solo delle email che contano (proposte, scadenze, persone che aspettano una risposta). Sola lettura: non tocca mai le tue email. |
 | 📱 **Telegram** | Scrivi o manda un vocale a Jarvis da ovunque: ai vocali risponde con un vocale. *"Mandamelo su Telegram"* ti invia l'ultima risposta da copiare. |
@@ -37,7 +42,7 @@ Questa è la versione **Base**: la prima interfaccia e le funzioni essenziali.
 
 *Immagini di esempio con dati di prova (utente "Mario", meteo di Milano).*
 
-### HUD esclusivo per Mac
+### HUD sulla scrivania
 Direttamente sulla scrivania, sopra le altre app: il pannello blu a sinistra, il **globo** al centro, le **finestre a
 vetro** a destra (posta importante, rete degli appunti, conversazione) e la **nota** con il testo appena inviato su
 Telegram, pronta da copiare.
@@ -66,9 +71,9 @@ Il nucleo in alto e la chat in basso, da aggiungere alla schermata Home come un'
 
 ## Supporta il progetto 💙
 
-Jarvis è nato e cresce sul mio canale: lo sviluppo sta andando avanti, con tante funzioni nuove oltre a questa
-versione Base. Se il progetto ti è utile, **supportami iscrivendoti al canale YouTube** e vai a guardare i miei video:
-ci trovi molti altri contenuti che possono darti spunti e ispirazione per modificare e far crescere il tuo Jarvis.
+Jarvis è nato e cresce sul mio canale. Se il progetto ti è utile, **supportami iscrivendoti al canale YouTube** e vai
+a guardare i miei video: ci trovi molti altri contenuti che possono darti spunti e ispirazione per modificare e far
+crescere il tuo Jarvis.
 
 - ▶️ **YouTube**: [youtube.com/@andreabuzzatti](https://www.youtube.com/@andreabuzzatti)
 - 📸 **Instagram**: [instagram.com/andreabuzzatti](https://www.instagram.com/andreabuzzatti)
@@ -76,55 +81,103 @@ ci trovi molti altri contenuti che possono darti spunti e ispirazione per modifi
 
 ---
 
-## 🪟 Installazione su Windows
+## Scaricalo, non farlo ricostruire a un'AI
 
-Per Windows 10 e 11 non serve il Terminale: si fa tutto con due doppi clic.
+Il modo più semplice e sicuro è **scaricare questo progetto** così com'è (pulsante verde **Code** → **Download ZIP**,
+oppure `git clone`). Se chiedi a un'AI di "rifarti Jarvis da zero", ogni volta ti darà istruzioni e codice diversi,
+spesso incompleti: perdi tempo e difficilmente ottieni lo stesso risultato. Parti da qui e, se vuoi, fai modificare
+all'AI questo progetto ([vedi sotto](#è-tuo-modificalo-come-vuoi)).
+
+## Il cervello: Groq (con la q)
+
+Jarvis pensa con **Groq**, scritto con la **q**: è un servizio che fa girare modelli di intelligenza artificiale molto
+velocemente e ha una **chiave gratuita**. Non c'entra niente con *Grok*, l'AI di Elon Musk.
+
+- Non usa **Ollama** e non serve installare un modello di AI sul computer: il cervello lavora su Groq, su internet.
+- **Gemini** di Google (anche lui con chiave gratuita) fa da riserva quando Groq non risponde.
+- Sul tuo computer girano solo la **voce** (Kokoro) e l'**ascolto** di "Svegliati Jarvis" (Vosk).
+
+---
+
+## Come avviarlo, passo per passo
+
+### Cosa serve
+
+- Un computer acceso quando vuoi usare Jarvis: **Mac**, **PC Windows 10/11**, oppure un mini PC o un Raspberry Pi 5
+  con Linux.
+- **Python 3.10–3.13** (su Windows lo installa da solo `installa.bat`).
+- Un **microfono** e un **altoparlante** se vuoi parlargli (un vivavoce USB è l'ideale: [vedi i consigli](#microfono-consigli-contro-eco-e-rumori)).
+- Almeno una chiave gratuita del cervello: **Groq** o **Gemini** ([vedi sotto](#le-chiavi-tutte-gratuite)).
+
+### 🪟 Windows: il modo facile (doppio clic)
+
+Non serve il Terminale.
 
 1. Scarica Jarvis: in alto in questa pagina premi il pulsante verde **Code** → **Download ZIP**.
 2. Apri lo ZIP ed **estrai la cartella** dove vuoi, per esempio in Documenti (tasto destro → *Estrai tutto*).
    Non lanciarlo da dentro lo ZIP.
 3. Nella cartella fai **doppio clic su `installa.bat`**. Installa Python se manca, i pacchetti di Jarvis, la voce e
    l'orecchio (circa 400 MB, qualche minuto), poi apre il file `.env` nel Blocco note: incolla almeno una chiave del
-   cervello (`GROQ_API_KEY` o `GEMINI_API_KEY`, gratuite, [vedi sotto](#le-chiavi-tutte-gratuite)), salva e chiudi.
+   cervello (`GROQ_API_KEY` o `GEMINI_API_KEY`), salva e chiudi.
 4. **Doppio clic su `avvia.bat`**: Jarvis si accende e si apre il browser. Per spegnerlo chiudi la finestra nera.
 5. Facoltativo: con Jarvis acceso, **doppio clic su `avvia_hud.bat`** per il globo e le finestre sulla scrivania.
 
 Da sapere:
 - Se Windows mostra *"Windows ha protetto il PC"*, premi **Ulteriori informazioni** → **Esegui comunque**: succede con
   tutti i file `.bat` scaricati da internet.
-- La prima volta Windows chiede il permesso per il **microfono**: se Jarvis non ti sente, controlla
-  *Impostazioni → Privacy e sicurezza → Microfono → Consenti alle app desktop di accedere al microfono*.
 - `installa.bat` prova a installare anche **ffmpeg** (serve per i vocali di risposta su Telegram): se non ci riesce,
   Jarvis funziona lo stesso.
 - Sui portatili Windows con processore **ARM** (Snapdragon) l'ascolto di "Svegliati Jarvis" non è disponibile:
-  il resto funziona.
-- La versione Windows è **nuova**: se qualcosa non va, apri una segnalazione nella scheda *Issues* di questa pagina,
-  allegando le ultime righe di `server.log` o `ascolto.log` (senza le tue chiavi).
+  il resto funziona. Con processori **Intel** o **AMD** funziona tutto.
 
-Per cambiare le impostazioni più avanti apri `.env` con il Blocco note e riavvia Jarvis.
+### 🪟 Windows: a mano, con i comandi
 
----
+Il progetto è nato su **Mac** e gira anche su **Linux**: per questo molti comandi che trovi in giro (e più sotto, nella
+parte Mac) usano `.venv/bin/...`. **Su Windows quei comandi non funzionano**: la cartella si chiama `.venv\Scripts\` e
+le barre vanno al contrario. Ecco gli equivalenti, da incollare uno alla volta nel **Prompt dei comandi** (tasto
+Windows → scrivi `cmd` → Invio):
 
-## Cosa serve (Mac e Linux)
+```bat
+cd %USERPROFILE%\Documents\jarvis-base
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python scarica_modelli.py
+copy .env.example .env
+notepad .env
+.venv\Scripts\python avvia.py
+```
 
-- Un computer **Mac o Linux** sempre acceso (anche un mini PC o un Raspberry Pi 5) con **Python 3.10–3.13**.
-- Un **microfono** e un **altoparlante** se vuoi la voce (un vivavoce USB va benissimo).
-- `ffmpeg` per i vocali di Telegram (`brew install ffmpeg` sul Mac, `sudo apt install ffmpeg` su Linux).
-- Su Linux, per il microfono: `sudo apt install libportaudio2`.
+- La prima riga va adattata se hai messo la cartella altrove (se l'hai scaricata come ZIP potrebbe chiamarsi
+  `jarvis-base-main`).
+- Nel Blocco note che si apre inserisci le tue chiavi, salva e chiudi; poi lancia l'ultima riga.
+- Per l'HUD sulla scrivania: `.venv\Scripts\pip install -r requirements-hud.txt` e poi, con Jarvis acceso,
+  `.venv\Scripts\python avvia.py --hud`.
 
-## Installazione su Mac e Linux
+In alternativa puoi **chiedere a un'AI** (Claude, ChatGPT…) di adattarti un comando a Windows: incollale il comando
+che non funziona e scrivile che sei su Windows.
+
+### 🍎 Mac e 🐧 Linux
+
+Apri il **Terminale** (sul Mac: Cmd+Spazio → scrivi `Terminale` → Invio) e incolla questi comandi uno alla volta:
 
 ```bash
 git clone https://github.com/AndreaBuzzatti/jarvis-base.git
 cd jarvis-base
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-./scarica_modelli.sh          # voce Kokoro e ascolto Vosk, circa 400 MB, una volta sola
-cp .env.example .env          # poi apri .env e compila le tue chiavi (vedi sotto)
+./scarica_modelli.sh
+cp .env.example .env
+open -e .env
 ./avvia.sh
 ```
 
-Apri **http://localhost:8765**. Ecco Jarvis.
+- `./scarica_modelli.sh` scarica la voce e l'orecchio (circa 400 MB, una volta sola).
+- `open -e .env` apre il file delle impostazioni nel TextEdit del Mac: inserisci le tue chiavi, salva e chiudi.
+  Su Linux usa `nano .env` (salvi con Ctrl+O, Invio, poi esci con Ctrl+X).
+- Poi apri **http://localhost:8765** nel browser. Ecco Jarvis. Per spegnerlo: Ctrl+C nel Terminale.
+- Per riaccenderlo le volte successive: `cd jarvis-base` e poi `./avvia.sh`.
+- Per i vocali di Telegram serve `ffmpeg`: `brew install ffmpeg` sul Mac, `sudo apt install ffmpeg` su Linux.
+  Su Linux, per il microfono, serve anche `sudo apt install libportaudio2`.
 
 ### Le chiavi (tutte gratuite)
 
@@ -137,6 +190,15 @@ Si scrivono nel file `.env`, che resta solo sul tuo computer.
 | `TAVILY_API_KEY` | [app.tavily.com](https://app.tavily.com) | ricerca sul web (facoltativa) |
 
 Basta una delle prime due; con entrambe Jarvis è più affidabile.
+
+### 🔐 Le tue chiavi sono solo tue
+
+- Ognuno usa **le proprie chiavi**, create con il proprio account: nel progetto non ce n'è nessuna.
+- Le chiavi vanno **solo** nel file `.env` sul tuo computer. È un file privato: **non condividerlo mai con nessuno**,
+  non incollarlo in una chat (nemmeno con un'AI), non mandarlo per email e non caricarlo su GitHub
+  (questo progetto lo esclude già da solo).
+- Attento anche agli screenshot e ai video: non inquadrare mai il file `.env` aperto.
+- Se una chiave finisce per sbaglio in mano ad altri, **cancellala** dal sito dove l'hai creata e creane una nuova.
 
 ### Telegram (facoltativo)
 
@@ -155,18 +217,25 @@ Jarvis risponde **solo** a quella chat.
 3. Mettila in `GMAIL_PASSWORD_APP` e il tuo indirizzo in `GMAIL_INDIRIZZO`. In `EMAIL_ESCLUDI` puoi elencare i mittenti
    da ignorare (banche, negozi…).
 
-### L'HUD sul Mac (facoltativo; su Windows: `avvia_hud.bat`)
+### L'HUD sulla scrivania (facoltativo)
+
+Sul Mac, con Jarvis già acceso (`./avvia.sh`), in un'altra finestra del Terminale:
 
 ```bash
+cd jarvis-base
 .venv/bin/pip install -r requirements-hud.txt
-./avvia_hud.sh                # con Jarvis già acceso (./avvia.sh)
+./avvia_hud.sh
 ```
+
+Su Windows: doppio clic su `avvia_hud.bat`.
 
 Le finestre si trascinano e ricordano la posizione. Il tasto **FINESTRE** sotto il globo passa da *auto* (si
 dissolvono quando lavori in un'altra app) a *sempre* a *nascoste*. Se Jarvis gira su un altro computer di casa, scrivi
 il suo indirizzo in un file `server_jarvis.txt` (per esempio `http://192.168.1.50:8765`).
 
 ### Dallo smartphone
+
+Jarvis resta acceso sul computer; il telefono serve solo per aprire la sua pagina.
 
 Nel `.env` metti `JARVIS_HOST=0.0.0.0` e riavvia. Dallo smartphone, sulla stessa rete Wi‑Fi, apri
 `http://<indirizzo-del-computer>:8765` e aggiungi la pagina alla schermata Home: diventa un'app.
@@ -175,6 +244,31 @@ connessione sicura (HTTPS), quindi da fuori casa usa Telegram.
 
 > ⚠️ Non aprire mai Jarvis direttamente a internet (port forwarding): legge la tua posta e i tuoi appunti.
 > Per usarlo da fuori casa c'è Telegram, oppure una rete privata come Tailscale.
+
+---
+
+## Microfono: consigli contro eco e rumori
+
+Quasi tutti i problemi di voce dipendono dal microfono, non da Jarvis. Prima di tutto:
+
+1. **Dai il permesso al microfono.**
+   - Mac: *Impostazioni di Sistema → Privacy e sicurezza → Microfono* e attiva il **Terminale** (o l'app da cui
+     lanci Jarvis).
+   - Windows: *Impostazioni → Privacy e sicurezza → Microfono* e attiva **Consenti alle app desktop di accedere al
+     microfono**.
+2. **Scegli il dispositivo giusto.** Jarvis usa il microfono e l'altoparlante **predefiniti** del computer: impostali
+   nelle impostazioni audio del sistema (Mac: *Impostazioni di Sistema → Suono*; Windows: *Impostazioni → Sistema →
+   Audio*) **prima** di accendere Jarvis. Se li cambi o colleghi un microfono nuovo, riavvia Jarvis.
+3. **Un solo microfono per dispositivo.** Se il computer ha più microfoni (quello interno, la webcam, le cuffie…),
+   scegline uno e scollega o disattiva gli altri. E non far ascoltare due dispositivi nella stessa stanza: risponderebbero
+   in due o si sentirebbero a vicenda.
+4. **Preferisci un vivavoce con cancellazione dell'eco**, per esempio un **Anker PowerConf**: microfono e altoparlante
+   nello stesso apparecchio, che toglie da solo la voce di Jarvis da quello che sente. È la soluzione che funziona meglio.
+5. **Spegni il microfono mentre Jarvis parla** se usi casse e microfono separati (o le casse sono molto alte): altrimenti
+   il microfono riascolta la voce di Jarvis e può confondersi. In alternativa usa le cuffie.
+
+Per controllare cosa sente Jarvis, prova l'ascolto senza risposte: `python ascolta_sveglia.py --prova` (su Windows
+`.venv\Scripts\python ascolta_sveglia.py --prova`) stampa sullo schermo quello che capisce.
 
 ---
 
@@ -189,7 +283,15 @@ connessione sicura (HTTPS), quindi da fuori casa usa Telegram.
 - **"Mandamelo su Telegram"**, **"Scrivimi su Telegram una lista della spesa"**
 - **"Cerca le notizie su …"** (con Tavily)
 
-Prova l'ascolto senza risposte con `python ascolta_sveglia.py --prova`: stampa quello che sente.
+## È tuo: modificalo come vuoi
+
+Il codice è **aperto**: puoi leggerlo, cambiarlo e aggiungere quello che ti serve. Non serve essere programmatori:
+puoi farti aiutare da **Claude Code** o da un'altra AI. Qualche consiglio:
+
+- apri la cartella di Jarvis con l'AI e chiedi **una funzione alla volta** (per esempio "aggiungi il comando *che ore
+  sono a Tokyo*"), poi provala prima di chiedere la successiva;
+- prima di modifiche grandi tieni una **copia della cartella** funzionante, così puoi sempre tornare indietro;
+- non dare mai all'AI il contenuto del file `.env` ([vedi sopra](#-le-tue-chiavi-sono-solo-tue)).
 
 ## Avvio automatico (Linux)
 
@@ -228,6 +330,13 @@ I servizi si aspettano il progetto in `~/jarvis-base`: se è altrove, modifica l
 - Il testo delle domande va al servizio del cervello che configuri (Groq e/o Gemini) secondo le loro condizioni.
 - Le email e gli appunti vengono mandati al cervello solo quando li chiedi, e mai a Groq insieme alla cronologia.
 - Chiavi, appunti e copie della voce restano nella cartella del progetto e sono esclusi da Git (`.gitignore`).
+
+## Così com'è
+
+Jarvis Base è fornito **così com'è**, gratuitamente, **senza garanzie e senza assistenza**: lo condivido come punto di
+partenza, ma non posso aiutare a installarlo o a risolvere i problemi di ciascuno. Se trovi un errore puoi segnalarlo
+nella scheda *Issues* di questa pagina (senza mai incollare le tue chiavi), senza garanzia di risposta.
+Usandolo, ti assumi la responsabilità di come lo usi e dei servizi che colleghi.
 
 ## Ringraziamenti
 
