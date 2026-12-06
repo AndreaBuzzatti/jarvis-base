@@ -109,6 +109,12 @@ velocemente e ha una **chiave gratuita**. Non c'entra niente con *Grok*, l'AI di
 - Un **microfono** e un **altoparlante** se vuoi parlargli (un vivavoce USB è l'ideale: [vedi i consigli](#microfono-consigli-contro-eco-e-rumori)).
 - Almeno una chiave gratuita del cervello: **Groq** o **Gemini** ([vedi sotto](#le-chiavi-tutte-gratuite)).
 
+> ⚠️ **Nota sulla versione Windows**
+> Jarvis è nato e lo uso su **Mac** (e su un mini PC Linux). La versione per Windows l'ho preparata **per cortesia**,
+> perché in tanti me l'avete chiesta, ma **non l'ho testata su un PC Windows vero**: è passata solo una prova
+> automatica, senza microfono, casse e schermo. Può darsi che qualcosa non funzioni.
+> È fornita **senza alcuna responsabilità** da parte mia, come il resto del progetto ([vedi "Così com'è"](#così-comè)).
+
 ### 🪟 Windows: il modo facile (doppio clic)
 
 Non serve il Terminale.
