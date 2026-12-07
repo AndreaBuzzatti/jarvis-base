@@ -9,6 +9,15 @@ e ti tiene d'occhio la posta. Funziona con **servizi gratuiti** e la voce gira *
 > computer, lo usi **anche dallo smartphone**, dal browser o da Telegram. Scaricare questi file sul telefono non serve:
 > lì non funzionano.
 
+> 🚀 **Non si avvia con il doppio clic sui file `.py`**: si aprirebbero come testo (per esempio nel Blocco note su
+> Windows). Si avvia con i comandi della sezione [Come avviarlo](#come-avviarlo-passo-per-passo) (su Windows anche con
+> il doppio clic su `installa.bat` e `avvia.bat`), oppure chiedendo a un'AI come Claude Code di installarlo e avviarlo
+> per te.
+
+> 📥 **Scaricalo da qui, non farlo ricostruire da zero a un'AI**: ogni volta ti darebbe istruzioni diverse
+> ([perché](#scaricalo-non-farlo-ricostruire-a-unai)). Il codice è **aperto e modificabile a piacere**: puoi aggiungere
+> funzioni con Claude Code o un'altra AI, una alla volta ([come](#è-tuo-modificalo-come-vuoi)).
+
 > 🧩 **Questa è la versione Base**: un punto di partenza, con la prima interfaccia e le funzioni essenziali.
 > Una versione più completa è nei miei pensieri, ma non c'è ancora nessuna data.
 
@@ -97,6 +106,26 @@ velocemente e ha una **chiave gratuita**. Non c'entra niente con *Grok*, l'AI di
 - **Gemini** di Google (anche lui con chiave gratuita) fa da riserva quando Groq non risponde.
 - Sul tuo computer girano solo la **voce** (Kokoro) e l'**ascolto** di "Svegliati Jarvis" (Vosk).
 
+È un **sistema misto** per una ragione precisa: io lo faccio girare su un **mini PC economico con processore i3, senza
+scheda video**, che non ce la farebbe a far pensare un modello di AI in locale. Così la voce e l'ascolto restano in
+casa, mentre il cervello lavora online con piani gratuiti.
+
+### Quanto costa
+
+- **Groq**: piano gratuito, **senza carta di credito**. Ha dei limiti di richieste **al minuto** e **al giorno** (le
+  cifre esatte sono sul sito di Groq e cambiano nel tempo): per l'uso di una persona bastano. Quando Groq si ferma,
+  subentra **Gemini** come riserva, anche lui con chiave gratuita.
+- **Voce, ascolto, pagina web, Telegram**: gratuiti.
+- **Claude Code** (se vuoi usarlo per modificare Jarvis) richiede un **abbonamento** a pagamento. Non serve per usare
+  Jarvis: tutto il resto è gratuito.
+
+### Perché è veloce anche su un computer economico
+
+La velocità non viene dal computer ma da come è fatto:
+- il cervello è **Groq**, che risponde in una frazione di secondo;
+- **Gemini** si usa **solo come riserva**, quando Groq non risponde, non insieme a lui;
+- la voce **parla a pezzi**: comincia con la prima frase senza aspettare di aver preparato tutta la risposta.
+
 ---
 
 ## Come avviarlo, passo per passo
@@ -111,8 +140,9 @@ velocemente e ha una **chiave gratuita**. Non c'entra niente con *Grok*, l'AI di
 
 > ⚠️ **Nota sulla versione Windows**
 > Jarvis è nato e lo uso su **Mac** (e su un mini PC Linux). La versione per Windows l'ho preparata **per cortesia**,
-> perché in tanti me l'avete chiesta, ma **non l'ho testata su un PC Windows vero**: è passata solo una prova
-> automatica, senza microfono, casse e schermo. Può darsi che qualcosa non funzioni.
+> perché in tanti me l'avete chiesta: l'ho fatta **adattare da Claude Code** e **non l'ho testata su un PC Windows vero**: è passata solo una prova
+> automatica, senza microfono, casse e schermo. Può darsi che qualcosa non funzioni: la parte più delicata sono
+> **voce e microfono**. Se qualcosa non va, puoi chiedere a un'AI di adattartelo al tuo PC.
 > È fornita **senza alcuna responsabilità** da parte mia, come il resto del progetto ([vedi "Così com'è"](#così-comè)).
 
 ### 🪟 Windows: il modo facile (doppio clic)
@@ -210,8 +240,12 @@ Basta una delle prime due; con entrambe Jarvis è più affidabile.
 
 1. In Telegram scrivi a **@BotFather** → `/newbot` → scegli un nome. Ti dà il **token**: mettilo in `TELEGRAM_BOT_TOKEN`.
 2. Scrivi un messaggio qualsiasi al tuo nuovo bot.
-3. Apri nel browser `https://api.telegram.org/bot<IL-TUO-TOKEN>/getUpdates` e cerca `"chat":{"id":123456789`:
-   quel numero va in `TELEGRAM_CHAT_ID`.
+3. Per la **chat ID**, il modo più facile: in Telegram scrivi a **@userinfobot**, che ti risponde con il tuo numero
+   (`Id`). Quel numero va in `TELEGRAM_CHAT_ID`.
+   In alternativa apri nel browser `https://api.telegram.org/bot<IL-TUO-TOKEN>/getUpdates` e cerca
+   `"chat":{"id":123456789`.
+
+Telegram è **del tutto facoltativo**: senza, Jarvis funziona lo stesso con la voce e la pagina web.
 
 Jarvis risponde **solo** a quella chat.
 
