@@ -355,3 +355,7 @@ Jarvis è un progetto amatoriale non collegato a Marvel o Disney.
 ## Licenza
 
 [MIT](LICENSE): usalo, modificalo e condividilo liberamente.
+
+## Offrimi un caffè
+
+Jarvis base è gratis e lo resterà. Se ti è stato utile e ti va di supportare il progetto, puoi [offrirmi un caffè qui](https://ko-fi.com/andreabuzzatti). Non è obbligatorio, e grazie comunque 🙏
