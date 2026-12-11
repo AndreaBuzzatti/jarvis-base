@@ -58,6 +58,19 @@ def voce_kokoro():
 prova("voce Kokoro", voce_kokoro)
 
 
+def voce_mista():   # 12/12: simboli a parole e parole inglesi con la pronuncia inglese (espeak en-gb anche su Windows)
+    import voce_locale
+    detto = voce_locale.prepara("Il power bank su Amazon costa 39,90 € alle 10:30.")
+    assert "euro e 90" in detto and "10 e 30" in detto, detto
+    assert any(l == "en-gb" for _, l in voce_locale._segna_straniere(detto)), "nessuna parola inglese riconosciuta"
+    pcm = voce_locale.pcm_locale("Il power bank su Amazon costa 39,90 € alle 10:30.")
+    assert pcm and len(pcm) > 20000, "audio troppo corto"
+    return f"{detto!r} → {len(pcm) / 2 / voce_locale.FREQUENZA:.1f} secondi"
+
+
+prova("voce: simboli a parole e inglese", voce_mista)
+
+
 def vosk():
     from vosk import KaldiRecognizer, Model, SetLogLevel
     SetLogLevel(-1)
