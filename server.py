@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import cervello
+import chiavi
 import voce_locale
 from impostazioni import CARTELLA, HOST, PORTA, env, nome_utente, titolo
 
@@ -307,6 +308,7 @@ def cerca_nel_cervello(domanda):
 # ------------------------------------------------------------------------------- domanda e risposta ---
 def chiedi(messaggio):
     global storia
+    print("Domanda:", messaggio[:200], flush=True)             # 11/12: per capire cosa arriva davvero (eco del microfono?)
     basso = messaggio.lower()
     if any(basso.strip().startswith(p) for p in PAROLE_APPUNTA):
         salva_appunto(messaggio)
@@ -344,7 +346,8 @@ def chiedi(messaggio):
         testo = prova_groq(extra) or prova_gemini(extra)
     if testo is None:
         storia.pop()
-        return "In questo momento non riesco a raggiungere il mio cervello. Riprovi tra poco."
+        _controlla_chiavi()                                    # 11/12: dico se il problema è la chiave
+        return chiavi.frase_errore(CHIAVI)
     storia.append({"ruolo": "model", "testo": testo, "riservato": riservato})
     storia = storia[-20:]
     return testo
@@ -576,12 +579,22 @@ FILE_VOCE_SPENTA = CARTELLA / "sveglia_voce.txt"
 SVEGLIA_VOCE = {"sveglia": not (FILE_VOCE_SPENTA.exists() and FILE_VOCE_SPENTA.read_text().strip() == "spenta")}
 
 
+CHIAVI = {}                     # 11/12: stato delle chiavi del cervello (provate all'accensione, poi a ogni errore)
+
+
+def _controlla_chiavi():
+    CHIAVI.update(chiavi.controlla(env))
+    for riga in chiavi.spiegazione(CHIAVI):
+        print(riga, flush=True)
+
+
 def stato():
     registro = (CARTELLA / "server.log").read_text(errors="ignore")[-6000:] if (CARTELLA / "server.log").exists() else ""
     righe = [r for r in registro.splitlines() if r.startswith("Risposto con")]
     return {
         "servizi": [
-            {"nome": "Cervello", "ok": bool(env.get("GROQ_API_KEY") or env.get("GEMINI_API_KEY"))},
+            {"nome": "Cervello", "ok": any(v == "ok" for v in CHIAVI.values()) if CHIAVI else bool(env.get("GROQ_API_KEY") or env.get("GEMINI_API_KEY")),
+             "nota": "chiave sbagliata" if CHIAVI and not any(v == "ok" for v in CHIAVI.values()) else ""},
             {"nome": "Telegram", "ok": bool(env.get("TELEGRAM_BOT_TOKEN"))},
             {"nome": "Posta", "ok": bool(env.get("GMAIL_PASSWORD_APP")), "nota": "" if env.get("GMAIL_PASSWORD_APP") else "non configurata"},
         ],
@@ -706,6 +719,7 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=voce_locale.precarica, daemon=True).start()
+    threading.Thread(target=_controlla_chiavi, daemon=True).start()
     print(f"Jarvis è pronto su http://localhost:{PORTA}",
           "(aperto alla rete di casa)" if HOST != "127.0.0.1" else "", flush=True)
     # JARVIS_HOST=0.0.0.0 nel .env apre la pagina agli altri dispositivi di casa (smartphone, tablet). Mai a internet.

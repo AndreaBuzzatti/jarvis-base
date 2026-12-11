@@ -17,7 +17,7 @@ from pathlib import Path
 CARTELLA = Path(__file__).resolve().parent
 MODELLO = CARTELLA / "modelli" / "vosk-it"
 from jarvis_config import SERVER
-from impostazioni import nome_utente, titolo
+from impostazioni import env, nome_utente, titolo
 NOME = nome_utente() or titolo()                  # come ti chiama Jarvis (NOME nel .env)
 VELOCITA = 1.15                                   # velocità della voce (afplay sul Mac, ffplay su Linux e Windows)
 PAROLA_SVEGLIA = ("svegli", "ascolt")             # sveglia, svegliati, sveglio / ascolta, ascoltami
@@ -248,12 +248,33 @@ def main():
         log("Manca il modello italiano in", MODELLO)
         sys.exit(1)
     modello = Model(str(MODELLO))
-    rec = KaldiRecognizer(modello, 16000)
-    rec_sveglia = KaldiRecognizer(modello, 16000, json.dumps(FRASI_SVEGLIA + ["[unk]"]))   # sbaglia molto meno su "Jarvis"
     coda = queue.Queue()
 
     def ricevi(dati, frame, tempo, stato):
         coda.put(bytes(dati))
+
+    # 11/12: microfono scelto nel .env (MICROFONO=numero o parte del nome, vedi PROVA_AUDIO) e frequenza adattata:
+    # alcuni microfoni su Windows non accettano 16000 Hz; Vosk lavora anche alla frequenza del microfono.
+    microfono = piattaforma.dispositivo(env.get("MICROFONO", ""))
+    flusso, frequenza, errore = None, 16000, None
+    for prova_frequenza in (16000, None):
+        try:
+            if prova_frequenza is None:
+                frequenza = int(sd.query_devices(microfono, "input")["default_samplerate"])
+            flusso = sd.RawInputStream(samplerate=frequenza, blocksize=int(frequenza / 4), dtype="int16", channels=1,
+                                       callback=ricevi, device=microfono)
+            break
+        except Exception as e:
+            errore = e
+    if flusso is None:                              # nessun microfono collegato (o non permesso)
+        log("AVVISO: nessun microfono disponibile:", str(errore)[:120])
+        log("AVVISO: collega un microfono (su Windows controlla anche Impostazioni > Privacy e sicurezza > Microfono), "
+            "poi riavvia Jarvis. Per scegliere il microfono giusto: PROVA_AUDIO. Il resto di Jarvis funziona lo stesso.")
+        sys.exit(2)
+    nome_mic = sd.query_devices(microfono if microfono is not None else sd.default.device[0])["name"]
+    log(f"Microfono: {nome_mic} ({frequenza} Hz)")
+    rec = KaldiRecognizer(modello, frequenza)
+    rec_sveglia = KaldiRecognizer(modello, frequenza, json.dumps(FRASI_SVEGLIA + ["[unk]"]))   # sbaglia molto meno su "Jarvis"
 
     def svuota():                                   # scarta l'audio accumulato mentre Jarvis parlava
         while not coda.empty():
@@ -265,13 +286,6 @@ def main():
     frase, t_frase, t_dubbio = "", 0.0, 0.0         # ultima cosa sentita dal primo orecchio, per confermare il secondo
     comandi = AscoltaComandi()
     comandi.start()
-    try:
-        flusso = sd.RawInputStream(samplerate=16000, blocksize=4000, dtype="int16", channels=1, callback=ricevi)
-    except Exception as e:                          # nessun microfono collegato (o non permesso)
-        log("Nessun microfono disponibile:", str(e)[:120])
-        log("Collega un microfono (e su Windows controlla Impostazioni > Privacy e sicurezza > Microfono), "
-            "poi riavvia Jarvis. Il resto di Jarvis funziona lo stesso: pagina web e Telegram.")
-        sys.exit(2)
     with flusso:
         log("In ascolto di \"Sveglia Jarvis\"" + (" (modalità prova)" if PROVA else ""))
         while True:
@@ -283,10 +297,10 @@ def main():
             if not any(dati):                       # microfono muto (permesso negato): lo segnalo una volta
                 muto += 1
                 if muto == 40 and MAC:              # su Linux alcuni microfoni mandano zeri veri quando la stanza è zitta
-                    log("Il microfono manda solo silenzio: controlla il permesso in Privacy e sicurezza > Microfono")
+                    log("AVVISO: il microfono manda solo silenzio: controlla il permesso in Privacy e sicurezza > Microfono")
                 elif muto == 40 and WINDOWS:
-                    log("Il microfono manda solo silenzio: controlla Impostazioni > Privacy e sicurezza > Microfono "
-                        "(\"Consenti alle app desktop di accedere al microfono\")")
+                    log("AVVISO: il microfono manda solo silenzio: controlla Impostazioni > Privacy e sicurezza > Microfono "
+                        "(\"Consenti alle app desktop di accedere al microfono\"), oppure scegli un altro microfono con PROVA_AUDIO")
             else:
                 muto = 0
             if rec.AcceptWaveform(dati):

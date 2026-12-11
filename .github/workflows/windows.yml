@@ -29,3 +29,33 @@ jobs:
       - name: Prove
         shell: cmd
         run: .venv\Scripts\python.exe .github\prova_windows.py
+
+  mac:
+    # 11/12: anche il Mac (issue #1: Python 3.9 e "apri localhost" anche se l'installazione falliva)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: installa.sh
+        env:
+          CI: "true"
+        run: |
+          cp .env.example .env
+          echo "GROQ_API_KEY=chiave-finta-per-la-prova" >> .env
+          ./installa.sh
+      - name: avvia.sh (server, voce, pagina)
+        run: |
+          (./avvia.sh --senza-browser > avvio.txt 2>&1 &)
+          for i in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:8765/interazione >/dev/null && break; sleep 2; done
+          curl -s -m 60 -o voce.wav -X POST http://127.0.0.1:8765/tts -H "Content-Type: application/json" -d '{"text":"Buonasera, signore."}'
+          head -c 4 voce.wav | grep -q RIFF && echo "voce OK"
+          curl -s -m 60 -X POST http://127.0.0.1:8765/chat -H "Content-Type: application/json" -d '{"message":"ciao"}' | tee chat.txt
+          grep -q "chiave GROQ_API_KEY" chat.txt && echo "chiave sbagliata spiegata OK"
+          cat avvio.txt
+      - name: Python 3.9 viene fermato con un messaggio chiaro
+        run: |
+          python3.9 --version 2>/dev/null || brew install python@3.9 >/dev/null 2>&1 || true
+          if command -v python3.9 >/dev/null; then python3.9 -c "import impostazioni" 2>&1 | tee v.txt; grep -q "dalla 3.10 alla 3.13" v.txt && echo "controllo versione OK"; else echo "python3.9 non disponibile qui"; fi

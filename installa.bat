@@ -6,6 +6,8 @@ title Installazione di J.A.R.V.I.S.
 rem In automatico (prove su GitHub) niente pause e niente Blocco note
 set "PAUSA=pause"
 if /i "%CI%"=="true" set "PAUSA=rem"
+rem 11/12: chiamato da AVVIA_JARVIS.bat: niente pause, ci pensa lui
+if /i "%~1"=="--da-avvia" set "PAUSA=rem"
 echo.
 echo  ==================================================
 echo      J.A.R.V.I.S. 1.0 Base  -  installazione
@@ -57,21 +59,21 @@ if errorlevel 1 echo       ffmpeg non installato: niente vocali di risposta su T
 :ffmpeg_ok
 
 rem ---- 5. Impostazioni personali nel file .env -----------------------------------
-if exist ".env" goto env_ok
-copy ".env.example" ".env" >nul
-if /i "%CI%"=="true" goto env_ok
-echo.
-echo [5/5] Ora si apre il file .env nel Blocco note.
-echo       Inserisci almeno una chiave del cervello, GROQ_API_KEY o GEMINI_API_KEY,
-echo       gratuite: vedi il README. Poi salva con Ctrl+S e chiudi il Blocco note.
-pause
-notepad ".env"
+rem 11/12: niente Blocco note: configura.py crea il .env (o rinomina .env.txt), chiede la chiave e la prova
+if /i "%CI%"=="true" (
+  if not exist ".env" copy ".env.example" ".env" >nul
+  goto env_ok
+)
+echo [5/5] Impostazioni: ti chiedo la chiave del cervello qui nella finestra.
+"%VPY%" configura.py --senza-pausa
 :env_ok
 
 echo.
 echo  Installazione completata!
-echo  Per accendere Jarvis: doppio clic su avvia.bat
+if /i "%~1"=="--da-avvia" goto fine_ok
+echo  Per accendere Jarvis: doppio clic su AVVIA_JARVIS.bat
 echo.
+:fine_ok
 %PAUSA%
 exit /b 0
 

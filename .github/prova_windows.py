@@ -82,6 +82,34 @@ def audio_diretto():
 
 prova("riproduzione diretta (senza altoparlante può fallire)", audio_diretto, obbligatoria=False)
 
+# ---------- 11/12: configurazione guidata e chiavi (segnalazioni degli utenti) ----------
+def configurazione():
+    import shutil, tempfile
+    cartella = Path(tempfile.mkdtemp())
+    for f in ("configura.py", "chiavi.py", ".env.example"):
+        shutil.copy(CARTELLA / f, cartella / f)
+    codice = ("import configura as c, pathlib as p\n"
+              "p.Path('.env.txt').write_text('GROQ_API_KEY=gsk_x\\n')\n"
+              "print(c.sistema_file())\n"
+              "p.Path('.env').write_bytes('GROQ_API_KEY=gsk_y\\nNOME=Mario\\n'.encode('utf-16'))\n"
+              "print(c.sistema_file()); print(c.leggi())\n")
+    uscita = subprocess.run([sys.executable, "-c", codice], cwd=cartella, capture_output=True, text=True, encoding="utf-8",
+                            env=AMBIENTE, timeout=60)
+    assert "rinominato" in uscita.stdout and "'NOME': 'Mario'" in uscita.stdout, uscita.stdout + uscita.stderr
+    shutil.rmtree(cartella, ignore_errors=True)
+    return ".env.txt rinominato e file Unicode convertito"
+prova("configurazione guidata (.env.txt, Unicode)", configurazione)
+
+
+def chiave_finta():
+    import chiavi
+    esito = chiavi.controlla({"GROQ_API_KEY": "chiave-finta-per-la-prova"})
+    assert esito["groq"] in ("sbagliata", "non raggiungibile"), esito
+    return f"{esito} -> {chiavi.frase_errore(esito)[:60]}"
+prova("controllo delle chiavi (chiave finta = sbagliata)", chiave_finta)
+prova("file di avvio presenti", lambda: [f for f in ("AVVIA_JARVIS.bat", "PROVA_AUDIO.bat", "installa.bat")
+                                         if (CARTELLA / f).exists() or (_ for _ in ()).throw(AssertionError(f))])
+
 # ---------- Jarvis intero con avvia.py ----------
 jarvis = subprocess.Popen([sys.executable, "avvia.py", "--senza-browser"], env=AMBIENTE,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")

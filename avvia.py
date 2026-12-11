@@ -24,18 +24,36 @@ HUD = "--hud" in sys.argv
 SENZA_BROWSER = "--senza-browser" in sys.argv
 RIACCENDI_SE_DURATO = 30          # secondi: se una parte si ferma prima, è spenta apposta (manca un'impostazione)
 
+if not HUD:                       # 11/12: .env mancante, .env.txt o senza chiave: lo sistemo qui (chiede la chiave)
+    try:
+        import configura
+        cosa = configura.sistema_file()
+        if cosa:
+            print(cosa)
+        valori = configura.leggi()
+        if not (valori.get("GROQ_API_KEY") or valori.get("GEMINI_API_KEY")) and sys.stdin and sys.stdin.isatty():
+            configura.guida()
+    except Exception as e:
+        print("Configurazione guidata non riuscita:", e)
+
 try:
-    from impostazioni import PORTA
+    from impostazioni import PORTA, env
 except SystemExit as e:           # .env mancante o senza chiavi: lo spiego e mi fermo
     print(e)
     sys.exit(1)
+
+FACOLTATIVE = {"Telegram": ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"), "Posta": ("GMAIL_INDIRIZZO", "GMAIL_PASSWORD_APP")}
 
 if HUD:
     PARTI = [("HUD", "jarvis_hud.py", "hud.log"), ("Globo", "jarvis_nucleo.py", "hud.log"),
              ("Note", "jarvis_note.py", "hud.log"), ("Finestre", "jarvis_finestre.py", "hud.log")]
 else:
-    PARTI = [("Server", "server.py", "server.log"), ("Telegram", "telegram_bot.py", "telegram.log"),
-             ("Posta", "controlla_posta.py", "posta.log")]
+    PARTI = [("Server", "server.py", "server.log")]
+    for nome, script, registro in (("Telegram", "telegram_bot.py", "telegram.log"), ("Posta", "controlla_posta.py", "posta.log")):
+        if all(env.get(v) for v in FACOLTATIVE[nome]):
+            PARTI.append((nome, script, registro))
+        else:                                     # 11/12: non è un errore, è facoltativo
+            print(f"{nome}: non configurato (facoltativo, vedi README).")
     if (CARTELLA / "modelli" / "vosk-it").exists():
         PARTI.append(("Orecchio", "ascolta_sveglia.py", "ascolto.log"))
     else:
@@ -57,6 +75,11 @@ def accendi(script, registro):
 
 
 def main():
+    if not HUD:                                 # 11/12: provo subito le chiavi, così un errore si vede qui e non dopo
+        import chiavi
+        print("Provo le chiavi del cervello...")
+        for riga in chiavi.spiegazione(chiavi.controlla(env)):
+            print(riga)
     if HUD and not server_acceso():
         print(f"Jarvis non risponde su http://localhost:{PORTA}: prima accendilo (avvia.bat), poi l'HUD.")
         sys.exit(1)
@@ -64,6 +87,7 @@ def main():
         print(f"Jarvis è già acceso su http://localhost:{PORTA} (c'è un'altra finestra aperta?).")
         sys.exit(1)
     processi = {}
+    letto = {r: ((CARTELLA / r).stat().st_size if (CARTELLA / r).exists() else 0) for _, _, r in PARTI}   # solo righe nuove
     for nome, script, registro in PARTI:
         processi[nome] = accendi(script, registro)
         if nome == "Server":                    # gli altri parlano col server: aspetto che sia pronto
@@ -87,6 +111,19 @@ def main():
     try:
         while True:
             time.sleep(2)
+            for _, _, registro in PARTI:
+                f = CARTELLA / registro
+                try:
+                    dimensione = f.stat().st_size      # 11/12: gli AVVISI dei registri (microfono muto...) anche qui
+                    if dimensione > letto.get(registro, 0):
+                        with f.open(encoding="utf-8", errors="replace") as testo:
+                            testo.seek(letto.get(registro, 0))
+                            for riga in testo.read().splitlines():
+                                if "AVVISO" in riga:
+                                    print(riga.split("] ", 1)[-1])
+                        letto[registro] = dimensione
+                except OSError:
+                    pass
             for nome, script, registro in PARTI:
                 proc, partito = processi[nome]
                 if nome in spenti or proc.poll() is None:

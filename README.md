@@ -1,5 +1,23 @@
 # J.A.R.V.I.S. 1.0 Base
 
+> 🆕 **Aggiornamento dell'11 dicembre 2026: grazie alle vostre segnalazioni!**
+> Molti di voi lo hanno provato, soprattutto su Windows, e mi avete scritto cosa non andava. Oggi ho caricato le correzioni:
+> - **Windows, voce e risveglio più veloci**: ogni scambio tra l'orecchio e Jarvis perdeva circa 2 secondi (risposte a
+>   scatti, "Svegliati Jarvis" lento). Corretto e misurato.
+> - **Un solo file da aprire**: su Windows **`AVVIA_JARVIS.bat`**, sul Mac **`Avvia Jarvis.command`**. La prima volta
+>   installa tutto e ti chiede la chiave, poi accende Jarvis.
+> - **Niente più file `.env` da creare o rinominare a mano**: Jarvis lo prepara da solo (sistema anche il `.env.txt` del
+>   Blocco note), ti chiede la chiave nella finestra e la prova subito.
+> - **Chiave sbagliata?** Ora Jarvis lo dice chiaramente, all'accensione e nelle risposte.
+> - **La finestra non si chiude più di colpo** quando c'è un errore: resta aperta con il messaggio.
+> - **Microfono e altoparlanti**: si possono scegliere, e c'è **`PROVA_AUDIO`** per provarli
+>   ([vedi sotto](#microfono-consigli-contro-eco-e-rumori)).
+> - **Mac e Linux**: nuovo `installa.sh`, che controlla la versione di Python (3.10–3.13) e si ferma con un messaggio
+>   chiaro se qualcosa non va, invece di dire comunque di aprire la pagina.
+> - Telegram e posta compaiono come "non configurato (facoltativo)", non più come errori.
+>
+> Se avevi già scaricato Jarvis: riscaricalo (**Code → Download ZIP**) e copia nella nuova cartella il tuo file `.env`.
+
 Un assistente personale **in italiano**, ispirato al maggiordomo digitale dei film: lo chiami con la voce
 ("Svegliati Jarvis"), gli scrivi da una pagina web con il nucleo animato, lo usi dallo smartphone o da Telegram,
 e ti tiene d'occhio la posta. Funziona con **servizi gratuiti** e la voce gira **sul tuo computer**.
@@ -9,10 +27,13 @@ e ti tiene d'occhio la posta. Funziona con **servizi gratuiti** e la voce gira *
 > computer, lo usi **anche dallo smartphone**, dal browser o da Telegram. Scaricare questi file sul telefono non serve:
 > lì non funzionano.
 
-> 🚀 **Non si avvia con il doppio clic sui file `.py`**: si aprirebbero come testo (per esempio nel Blocco note su
-> Windows). Si avvia con i comandi della sezione [Come avviarlo](#come-avviarlo-passo-per-passo) (su Windows anche con
-> il doppio clic su `installa.bat` e `avvia.bat`), oppure chiedendo a un'AI come Claude Code di installarlo e avviarlo
-> per te.
+> ▶️ **Come si avvia: un solo file.**
+> - **Windows**: doppio clic su **`AVVIA_JARVIS.bat`**.
+> - **Mac**: doppio clic su **`Avvia Jarvis.command`** (la prima volta: tasto destro → **Apri**).
+> - **Linux**: nel Terminale `./installa.sh`, poi `./avvia.sh`.
+>
+> La prima volta installa tutto e ti chiede la chiave del cervello. Non aprire i file `.py`: si aprirebbero come testo
+> (per esempio nel Blocco note). Dettagli in [Come avviarlo](#come-avviarlo-passo-per-passo).
 
 > 📥 **Scaricalo da qui, non farlo ricostruire da zero a un'AI**: ogni volta ti darebbe istruzioni diverse
 > ([perché](#scaricalo-non-farlo-ricostruire-a-unai)). Il codice è **aperto e modificabile a piacere**: puoi aggiungere
@@ -134,7 +155,8 @@ La velocità non viene dal computer ma da come è fatto:
 
 - Un computer acceso quando vuoi usare Jarvis: **Mac**, **PC Windows 10/11**, oppure un mini PC o un Raspberry Pi 5
   con Linux.
-- **Python 3.10–3.13** (su Windows lo installa da solo `installa.bat`).
+- **Python dalla 3.10 alla 3.13** (consigliato il 3.12; **con il 3.9 non funziona**). Su Windows lo installa da solo
+  `AVVIA_JARVIS.bat`; sul Mac `installa.sh` ti dice come averlo se manca.
 - Un **microfono** e un **altoparlante** se vuoi parlargli (un vivavoce USB è l'ideale: [vedi i consigli](#microfono-consigli-contro-eco-e-rumori)).
 - Almeno una chiave gratuita del cervello: **Groq** o **Gemini** ([vedi sotto](#le-chiavi-tutte-gratuite)).
 
@@ -152,11 +174,15 @@ Non serve il Terminale.
 1. Scarica Jarvis: in alto in questa pagina premi il pulsante verde **Code** → **Download ZIP**.
 2. Apri lo ZIP ed **estrai la cartella** dove vuoi, per esempio in Documenti (tasto destro → *Estrai tutto*).
    Non lanciarlo da dentro lo ZIP.
-3. Nella cartella fai **doppio clic su `installa.bat`**. Installa Python se manca, i pacchetti di Jarvis, la voce e
-   l'orecchio (circa 400 MB, qualche minuto), poi apre il file `.env` nel Blocco note: incolla almeno una chiave del
-   cervello (`GROQ_API_KEY` o `GEMINI_API_KEY`), salva e chiudi.
-4. **Doppio clic su `avvia.bat`**: Jarvis si accende e si apre il browser. Per spegnerlo chiudi la finestra nera.
+3. Nella cartella fai **doppio clic su `AVVIA_JARVIS.bat`**. La prima volta installa Python se manca, i pacchetti di
+   Jarvis, la voce e l'orecchio (circa 400 MB, qualche minuto), poi **ti chiede la chiave del cervello nella finestra**:
+   incollala (tasto destro del mouse) e premi Invio. Jarvis la prova e la salva da solo nel file `.env`: niente Blocco
+   note, niente file da rinominare.
+4. Jarvis si accende e si apre il browser. Per spegnerlo chiudi la finestra nera. **Le volte dopo: di nuovo doppio
+   clic su `AVVIA_JARVIS.bat`**, si accende e basta.
 5. Facoltativo: con Jarvis acceso, **doppio clic su `avvia_hud.bat`** per il globo e le finestre sulla scrivania.
+
+(`installa.bat` e `avvia.bat` ci sono ancora e funzionano come prima, per chi li usava già.)
 
 Da sapere:
 - Se Windows mostra *"Windows ha protetto il PC"*, premi **Ulteriori informazioni** → **Esegui comunque**: succede con
@@ -178,14 +204,13 @@ cd %USERPROFILE%\Documents\jarvis-base
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python scarica_modelli.py
-copy .env.example .env
-notepad .env
+.venv\Scripts\python configura.py
 .venv\Scripts\python avvia.py
 ```
 
 - La prima riga va adattata se hai messo la cartella altrove (se l'hai scaricata come ZIP potrebbe chiamarsi
   `jarvis-base-main`).
-- Nel Blocco note che si apre inserisci le tue chiavi, salva e chiudi; poi lancia l'ultima riga.
+- `configura.py` crea il file `.env` e ti chiede la chiave del cervello (la prova subito); poi lancia l'ultima riga.
 - Per l'HUD sulla scrivania: `.venv\Scripts\pip install -r requirements-hud.txt` e poi, con Jarvis acceso,
   `.venv\Scripts\python avvia.py --hud`.
 
@@ -194,24 +219,24 @@ che non funziona e scrivile che sei su Windows.
 
 ### 🍎 Mac e 🐧 Linux
 
-Apri il **Terminale** (sul Mac: Cmd+Spazio → scrivi `Terminale` → Invio) e incolla questi comandi uno alla volta:
+**Sul Mac, il modo facile:** scarica lo ZIP (**Code → Download ZIP**), aprilo e fai **doppio clic su
+`Avvia Jarvis.command`**. La prima volta il Mac potrebbe dire che lo sviluppatore non è identificato: tasto destro sul
+file → **Apri** → **Apri**. Installa tutto, ti chiede la chiave e accende Jarvis; le volte dopo lo accende e basta.
+
+**Con il Terminale** (Mac e Linux; sul Mac: Cmd+Spazio → scrivi `Terminale` → Invio), un comando alla volta:
 
 ```bash
 git clone https://github.com/AndreaBuzzatti/jarvis-base.git
 cd jarvis-base
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-./scarica_modelli.sh
-cp .env.example .env
-open -e .env
+./installa.sh
 ./avvia.sh
 ```
 
-- `./scarica_modelli.sh` scarica la voce e l'orecchio (circa 400 MB, una volta sola).
-- `open -e .env` apre il file delle impostazioni nel TextEdit del Mac: inserisci le tue chiavi, salva e chiudi.
-  Su Linux usa `nano .env` (salvi con Ctrl+O, Invio, poi esci con Ctrl+X).
-- Poi apri **http://localhost:8765** nel browser. Ecco Jarvis. Per spegnerlo: Ctrl+C nel Terminale.
-- Per riaccenderlo le volte successive: `cd jarvis-base` e poi `./avvia.sh`.
+- `./installa.sh` controlla Python (dalla 3.10 alla 3.13: se hai il 3.9 ti dice come avere il 3.12), installa i
+  pacchetti, scarica la voce e l'orecchio (circa 400 MB, una volta sola) e ti chiede la chiave del cervello. Se un
+  passaggio non riesce **si ferma e ti dice cosa fare**.
+- `./avvia.sh` accende Jarvis e apre il browser su **http://localhost:8765**, ma solo se si è acceso davvero; se no ti
+  dice dove guardare. Per spegnerlo: Ctrl+C nel Terminale. Le volte dopo: `cd jarvis-base` e poi `./avvia.sh`.
 - Per i vocali di Telegram serve `ffmpeg`: `brew install ffmpeg` sul Mac, `sudo apt install ffmpeg` su Linux.
   Su Linux, per il microfono, serve anche `sudo apt install libportaudio2`.
 
@@ -245,7 +270,8 @@ Basta una delle prime due; con entrambe Jarvis è più affidabile.
    In alternativa apri nel browser `https://api.telegram.org/bot<IL-TUO-TOKEN>/getUpdates` e cerca
    `"chat":{"id":123456789`.
 
-Telegram è **del tutto facoltativo**: senza, Jarvis funziona lo stesso con la voce e la pagina web.
+Telegram è **del tutto facoltativo**: senza, Jarvis funziona lo stesso con la voce e la pagina web. All'accensione
+vedrai *"Telegram: non configurato (facoltativo)"*: è normale, non è un errore.
 
 Jarvis risponde **solo** a quella chat.
 
@@ -259,7 +285,7 @@ Jarvis risponde **solo** a quella chat.
 
 ### L'HUD sulla scrivania (facoltativo)
 
-Sul Mac, con Jarvis già acceso (`./avvia.sh`), in un'altra finestra del Terminale:
+Sul Mac (comandi per Mac e Linux), con Jarvis già acceso (`./avvia.sh`), in un'altra finestra del Terminale:
 
 ```bash
 cd jarvis-base
@@ -296,9 +322,12 @@ Quasi tutti i problemi di voce dipendono dal microfono, non da Jarvis. Prima di 
      lanci Jarvis).
    - Windows: *Impostazioni → Privacy e sicurezza → Microfono* e attiva **Consenti alle app desktop di accedere al
      microfono**.
-2. **Scegli il dispositivo giusto.** Jarvis usa il microfono e l'altoparlante **predefiniti** del computer: impostali
-   nelle impostazioni audio del sistema (Mac: *Impostazioni di Sistema → Suono*; Windows: *Impostazioni → Sistema →
-   Audio*) **prima** di accendere Jarvis. Se li cambi o colleghi un microfono nuovo, riavvia Jarvis.
+2. **Scegli il dispositivo giusto.** Jarvis usa il microfono e l'altoparlante **predefiniti** del computer. Se non ti
+   sente (o non lo senti), usa **`PROVA_AUDIO`**: su Windows doppio clic su `PROVA_AUDIO.bat`, su Mac e Linux
+   `.venv/bin/python prova_audio.py`. Ti mostra l'elenco dei dispositivi con un numero, registra 3 secondi e te li fa
+   riascoltare. Poi scrivi il numero giusto nel file `.env`, per esempio `MICROFONO=3` e `ALTOPARLANTE=5` (va bene
+   anche una parte del nome, come `MICROFONO=USB`), e riavvia Jarvis. Se il microfono è bloccato o manda solo silenzio,
+   Jarvis ora lo dice anche nella finestra di avvio.
 3. **Un solo microfono per dispositivo.** Se il computer ha più microfoni (quello interno, la webcam, le cuffie…),
    scegline uno e scollega o disattiva gli altri. E non far ascoltare due dispositivi nella stessa stanza: risponderebbero
    in due o si sentirebbero a vicenda.
@@ -306,6 +335,10 @@ Quasi tutti i problemi di voce dipendono dal microfono, non da Jarvis. Prima di 
    nello stesso apparecchio, che toglie da solo la voce di Jarvis da quello che sente. È la soluzione che funziona meglio.
 5. **Spegni il microfono mentre Jarvis parla** se usi casse e microfono separati (o le casse sono molto alte): altrimenti
    il microfono riascolta la voce di Jarvis e può confondersi. In alternativa usa le cuffie.
+
+**Jarvis risponde sempre la stessa cosa** (per esempio il meteo) **o risponde da solo?** Quasi sempre è l'eco: il
+microfono riascolta la voce di Jarvis e la scambia per una tua domanda. Usa le cuffie o un vivavoce con cancellazione
+dell'eco. Nel file `server.log` ogni domanda ricevuta è scritta dopo "Domanda:": lì vedi cosa ha sentito davvero.
 
 Per controllare cosa sente Jarvis, prova l'ascolto senza risposte: `python ascolta_sveglia.py --prova` (su Windows
 `.venv\Scripts\python ascolta_sveglia.py --prova`) stampa sullo schermo quello che capisce.
@@ -361,7 +394,12 @@ I servizi si aspettano il progetto in `~/jarvis-base`: se è altrove, modifica l
 | `jarvis_hud.py`, `jarvis_nucleo.py`, `jarvis_finestre.py`, `jarvis_note.py` | l'HUD per Mac e Windows: pannello, globo, finestre a vetro, note |
 | `impostazioni.py` | legge il file `.env` |
 | `piattaforma.py` | le differenze tra Mac, Windows e Linux (audio, voce di riserva, batteria, app in primo piano) |
-| `installa.bat`, `avvia.bat`, `avvia_hud.bat`, `avvia.py` | installazione e avvio su Windows (doppio clic) |
+| `AVVIA_JARVIS.bat` / `Avvia Jarvis.command` | **il file da aprire** (Windows / Mac): installa la prima volta, poi accende |
+| `installa.bat`, `installa.sh` | installazione su Windows / Mac e Linux (controllano la versione di Python) |
+| `avvia.py`, `avvia.bat`, `avvia.sh`, `avvia_hud.bat` | accensione (controlla le chiavi e dice se qualcosa non va) |
+| `configura.py` | configurazione guidata: crea il `.env`, chiede la chiave del cervello e la prova |
+| `chiavi.py` | prova le chiavi di Groq e Gemini |
+| `prova_audio.py`, `PROVA_AUDIO.bat` | prova di microfono e altoparlanti, con l'elenco dei dispositivi |
 | `scarica_modelli.py` | scarica la voce Kokoro e il modello Vosk (su ogni sistema) |
 
 ## Privacy

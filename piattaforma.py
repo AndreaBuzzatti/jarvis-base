@@ -25,6 +25,22 @@ APP_SCRIVANIA = {"Finder", "Python", "python", "Python3", "pythonw", "Jarvis", "
 
 
 # ------------------------------------------------------------------ audio ---
+def dispositivo(valore):
+    """MICROFONO / ALTOPARLANTE del .env: un numero (dall'elenco di PROVA_AUDIO) o una parte del nome; None = predefinito."""
+    valore = (valore or "").strip()
+    if not valore:
+        return None
+    return int(valore) if valore.isdigit() else valore
+
+
+def _altoparlante():
+    try:
+        from impostazioni import env
+        return dispositivo(env.get("ALTOPARLANTE", ""))
+    except BaseException:
+        return None
+
+
 class _VoceDiretta:
     """Riproduzione con sounddevice (Windows senza ffplay). Si comporta come un processo: wait, poll, kill."""
 
@@ -39,7 +55,7 @@ class _VoceDiretta:
             dati = dati.reshape(-1, canali)
         self._sd = sd
         self._finito = threading.Event()
-        sd.play(dati, frequenza)
+        sd.play(dati, frequenza, device=_altoparlante())
 
     def wait(self):
         try:
@@ -59,6 +75,8 @@ class _VoceDiretta:
 
 def suona(percorso, velocita=1.0, ritardo=0.0):
     """Avvia la riproduzione di un WAV. Restituisce l'oggetto da aspettare (wait) o fermare (kill), None se non si può."""
+    if _altoparlante() is not None:                 # 11/12: altoparlante scelto nel .env: suono da Python su quello
+        return _VoceDiretta(percorso)
     if MAC:
         return subprocess.Popen(["/usr/bin/afplay", "-r", str(velocita), percorso])
     if shutil.which("ffplay"):
