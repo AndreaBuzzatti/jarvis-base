@@ -15,6 +15,8 @@
 > - **Mac e Linux**: nuovo `installa.sh`, che controlla la versione di Python (3.10–3.13) e si ferma con un messaggio
 >   chiaro se qualcosa non va, invece di dire comunque di aprire la pagina.
 > - Telegram e posta compaiono come "non configurato (facoltativo)", non più come errori.
+> - **Voce più chiara**: orari, euro, gradi, percentuali e sigle detti a parole (non più "km barra H" o
+>   "freccia destra"), e le parole inglesi e le marche pronunciate in inglese invece che all'italiana.
 >
 > Se avevi già scaricato Jarvis: riscaricalo (**Code → Download ZIP**) e copia nella nuova cartella il tuo file `.env`.
 
