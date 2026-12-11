@@ -110,6 +110,15 @@ try:
             s, b = chiama("/chat", {"message": "Ciao Jarvis, che ore sono?"}, timeout=90)
             return f"{s} {json.loads(b).get('reply', '')[:80]!r}"
         prova("chat (chiave finta: basta che risponda)", chat)
+        def tempi():   # 11/12: perché l'orecchio usa 127.0.0.1 e non "localhost" (su Windows localhost prova prima IPv6)
+            misure = {}
+            for nome in ("localhost", "127.0.0.1"):
+                t0 = time.time()
+                for _ in range(3):
+                    urllib.request.urlopen(f"http://{nome}:8765/interazione", timeout=10).read()
+                misure[nome] = round((time.time() - t0) / 3, 2)
+            return f"secondi per chiamata: localhost {misure['localhost']}, 127.0.0.1 {misure['127.0.0.1']}"
+        prova("tempo di una chiamata al server", tempi, obbligatoria=False)
         time.sleep(15)
         prova("server ancora acceso dopo le prove", lambda: chiama("/interazione")[0])
 finally:
