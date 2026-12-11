@@ -44,7 +44,7 @@ else:
 
 def server_acceso():
     try:
-        urllib.request.urlopen(f"http://localhost:{PORTA}/interazione", timeout=2).read()
+        urllib.request.urlopen(f"http://127.0.0.1:{PORTA}/interazione", timeout=2).read()   # 127.0.0.1: veloce anche su Windows
         return True
     except Exception:
         return False

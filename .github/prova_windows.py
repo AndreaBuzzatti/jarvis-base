@@ -29,7 +29,7 @@ def prova(nome, funzione, obbligatoria=True):
 
 
 def chiama(percorso, dati=None, timeout=60):
-    rich = urllib.request.Request("http://localhost:8765" + percorso,
+    rich = urllib.request.Request("http://127.0.0.1:8765" + percorso,
                                   data=json.dumps(dati).encode() if dati is not None else None,
                                   headers={"Content-Type": "application/json"} if dati is not None else {})
     with urllib.request.urlopen(rich, timeout=timeout) as r:
